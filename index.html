@@ -560,7 +560,7 @@ f.addEventListener('submit',async e=>{
   // Kártyás fizetésnél legfeljebb 4 másodpercet várunk a mentésre, utána mindenképp megy tovább a fizetőoldalra.
   const var4=new Promise(r=>setTimeout(r,4000));
   const [a,b]=await (utalas?Promise.allSettled([crm,tabla]):Promise.race([Promise.allSettled([crm,tabla]),var4.then(()=>[{status:'x'},{status:'x'}])]));
-  if(a.status==='fulfilled'&&a.value&&a.value.stop){hiba.textContent=a.value.stop;hiba.hidden=false;kuld.disabled=false;helyek();szamol();return}
+  if(a.status==='fulfilled'&&a.value&&a.value.stop){hiba.textContent=a.value.stop;hiba.hidden=false;kuld.disabled=false;szamol();return}
   const eid='ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
   const adat={content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'};
   if(!utalas){
@@ -583,10 +583,6 @@ f.addEventListener('submit',async e=>{
   hiba.textContent='Nem sikerült elküldeni. Nézd meg az internetkapcsolatodat, és próbáld újra. Ha nem megy, írj az info@melosakademia.hu címre.';hiba.hidden=false;
   kuld.disabled=false;szamol();
 });
-// Szabad helyek hétvégénként (legfeljebb 40 befizetett vállalkozó). A betelt hétvége nem választható; 10 hely alatt kiírjuk, mennyi maradt.
-const NAPOK=['2027. január 22–24.','2027. február 5–7.'];
-function helyek(){fetch(CRM+'/helyek').then(r=>r.ok?r.json():null).then(h=>{if(!h)return;['jan','feb'].forEach((k,i)=>{const o=nap.options[i+1],n=h[k];if(typeof n!=='number')return;o.disabled=n<=0;o.textContent=NAPOK[i]+(n<=0?' (betelt)':n<=10?' (még '+n+' hely)':'');if(n<=0&&nap.selectedIndex===i+1){nap.selectedIndex=0;szamol()}})}).catch(()=>{})}
-helyek();
 // Süti-sáv: a Meta Pixel csak „Elfogadom” után töltődik be.
 const PIXEL='730737236530824',suti=$('suti');
 function pixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView')}
