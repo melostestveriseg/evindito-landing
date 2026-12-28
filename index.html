@@ -81,6 +81,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:28px}
 label{display:block;font:700 14px Inter,Arial,sans-serif;letter-spacing:.04em}
 select,input[type=text],input[type=tel],input[type=email]{display:block;width:100%;margin-top:8px;font:17px Inter,Arial,sans-serif;padding:14px;border:1px solid #ffffff55;border-radius:6px;background:#fff;color:var(--szoveg)}
 .teljes{grid-column:1/-1}
+#szamla:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 .pipa{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;letter-spacing:0}
 .pipa input{width:20px;height:20px;flex:none}
 .pipa{align-items:flex-start}
@@ -101,7 +102,7 @@ footer{padding:36px 0 110px;font-size:15px;border-top:1px solid var(--vonal)}
 
 @media(max-width:820px){
   body{font-size:17px}
-  .hero,.ketto,.arak,form{grid-template-columns:1fr}
+  .hero,.ketto,.arak,form,#szamla:not([hidden]){grid-template-columns:1fr}
   .hero{gap:28px;padding:34px 0 48px}
   .kerdesek,.napok{grid-template-columns:1fr}
   .benne{grid-template-columns:1fr}
@@ -440,6 +441,24 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
           <option>Átutalással, díjbekérőt kérek</option>
         </select>
       </label>
+      <div class="teljes" id="szamla" hidden>
+        <p class="teljes apro" style="margin:0">A díjbekérőhöz és a számlához kérem a számlázási adataidat.</p>
+        <label class="teljes">Számlázási név (a saját neved vagy a cégedé)
+          <input type="text" id="sznev" autocomplete="organization">
+        </label>
+        <label>Irányítószám
+          <input type="text" id="szirsz" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code">
+        </label>
+        <label>Település
+          <input type="text" id="sztel" autocomplete="address-level2">
+        </label>
+        <label>Utca, házszám
+          <input type="text" id="szcim" autocomplete="street-address">
+        </label>
+        <label>Adószám (ha cégre kéred)
+          <input type="text" id="szado" placeholder="12345678-1-12" pattern="[0-9]{8}-[0-9]-[0-9]{2}">
+        </label>
+      </div>
       <input type="text" id="weboldal" name="weboldal" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="teljes pipa"><input type="checkbox" id="mas"> A másik időpont is jó nekem.</label>
       <label class="teljes pipa"><input type="checkbox" id="hozz" required> <span>Hozzájárulok, hogy a megadott adataimat a Melós Akadémia az Évindítóval kapcsolatos tájékoztatáshoz kezelje. <a href="https://www.melosakademia.hu/adatkezeles" target="_blank" rel="noopener" style="color:var(--arany)">Adatkezelési tájékoztató</a></span></label>
@@ -450,7 +469,7 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
     </form>
     <div id="kesz" hidden>
       <h2 style="margin-top:28px">Köszönöm, megkaptam!</h2>
-      <p class="nagy">E-mailben küldöm a díjbekérőt az utaláshoz. A helyed akkor biztos, amikor az utalás megérkezett.</p>
+      <p class="nagy" id="kesz-szoveg">E-mailben küldöm a díjbekérőt az utaláshoz. A helyed akkor biztos, amikor az utalás megérkezett.</p>
       <p>Laci</p>
     </div>
   </div>
@@ -468,7 +487,7 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
       <details><summary>Mit hozzak magammal?</summary><p>Laptopot, a legutóbbi ajánlataidat és a költségeidet. A saját számaiddal dolgozunk.</p></details>
       <details><summary>Jöhetek egyedül?</summary><p>Igen. A kétágyas ár szobatárssal érvényes, a szobatársat mi osztjuk melléd. Saját szobát is kérhetsz, annak külön ára van.</p></details>
       <details><summary>Mit csinál a párom, amíg én a programon vagyok?</summary><p>Pihen a wellnessben. A reggelinél, az ebédnél, a vacsoránál és a wellnessben együtt vagytok a társasággal. Csak az oktatáson nem vesz részt.</p></details>
-      <details><summary>Hogyan fizetek?</summary><p>Bankkártyával itt az oldalon, vagy átutalással, díjbekérő alapján. A helyedet a befizetéssel biztosítod. A számlát e-mailben kapod meg.</p></details>
+      <details><summary>Hogyan fizetek?</summary><p>Bankkártyával itt az oldalon, vagy átutalással: ilyenkor a jelentkezés után azonnal megkapod e-mailben a díjbekérőt. A helyedet a befizetéssel biztosítod. A számlát e-mailben kapod meg.</p></details>
       <details><summary>Mi van, ha elmarad a rendezvény?</summary><p>Akkor a teljes befizetett összeget visszakapod.</p></details>
     </div>
   </div>
@@ -503,8 +522,8 @@ const ft=n=>n.toLocaleString('hu-HU').replace(/\u00a0|\u202f/g,' ')+' Ft';
 function szamol(){
   const n=szoba.selectedIndex,m=jegy.selectedIndex;
   osszeg.textContent='Fizetendő '+(n>1?'kettőtöknek':'egy főre')+': '+ft(ARAK[n][m]);
-  const ut=fiz.selectedIndex===1;kuld.textContent=ut?'Kérem a díjbekérőt':'Tovább a fizetéshez';
-  fizinfo.textContent=ut?'A díjbekérőt e-mailben küldöm. A helyed akkor biztos, amikor az utalás megérkezett.':'A fizetés a Stripe biztonságos oldalán történik. A számlát e-mailben kapod meg.';
+  const ut=fiz.selectedIndex===1;$('szamla').hidden=!ut;['sznev','szirsz','sztel','szcim'].forEach(i=>$(i).required=ut);kuld.textContent=ut?'Kérem a díjbekérőt':'Tovább a fizetéshez';
+  fizinfo.textContent=ut?'A díjbekérőt azonnal megkapod e-mailben. A helyed akkor biztos, amikor az utalás megérkezett.':'A fizetés a Stripe biztonságos oldalán történik. A számlát e-mailben kapod meg.';
 }
 f.addEventListener('change',szamol);szamol();
 const am=$('am'),af=$('af'),ae=$('ae');function asztal(){ae.textContent=ft(Math.max(0,Math.round((+am.value||0)*(+af.value||0))))}
@@ -528,18 +547,19 @@ f.addEventListener('submit',async e=>{
   d.append('entry.360161311',nev.value.trim());
   d.append('entry.221026802',tel.value.trim());
   d.append('entry.1064354503',$('email').value.trim());
-  d.append('entry.1230675010',(utalas?'ÁTUTALÁSSAL fizetne, díjbekérőt kér. ':'Bankkártyás fizetésre továbbment (a befizetést a Stripe mutatja). ')+'Az evindito.melosakademia.hu oldalról.'+(utm?' Forrás: '+utm:''));
+  d.append('entry.1230675010',(utalas?'ÁTUTALÁSSAL fizetne, díjbekérőt kér. Számlázás: '+[$('sznev').value,$('szirsz').value,$('sztel').value,$('szcim').value,$('szado').value].filter(Boolean).join(', ')+'. ':'Bankkártyás fizetésre továbbment (a befizetést a Stripe mutatja). ')+'Az evindito.melosakademia.hu oldalról.'+(utm?' Forrás: '+utm:''));
   const erk=['szobatars','sajat','par'][szoba.selectedIndex];
   const crm=fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     nev:nev.value.trim(),email:$('email').value.trim(),telefon:tel.value.trim(),
     idopont:nap.selectedIndex===1?'jan':'feb',masikIsJo:mas.checked,akademista:jegy.selectedIndex===1,erkezes:erk,
     hozzajarulas:true,weboldal:'',fizetes:utalas?'utalas':'kartya',
+    szamla:utalas?{nev:$('sznev').value.trim(),irsz:$('szirsz').value.trim(),telepules:$('sztel').value.trim(),cim:$('szcim').value.trim(),adoszam:$('szado').value.trim()||undefined}:undefined,
     utm:{source:q.get('utm_source')||undefined,medium:q.get('utm_medium')||undefined,campaign:q.get('utm_campaign')||undefined,content:q.get('utm_content')||undefined}
-  })}).then(r=>{if(!r.ok)throw 0});
+  })}).then(r=>{if(!r.ok)throw 0;return r.json()});
   const tabla=fetch(URLAP,{method:'POST',mode:'no-cors',body:d});
   // Kártyás fizetésnél legfeljebb 4 másodpercet várunk a mentésre, utána mindenképp megy tovább a fizetőoldalra.
   const var4=new Promise(r=>setTimeout(r,4000));
-  const [a,b]=await Promise.race([Promise.allSettled([crm,tabla]),var4.then(()=>[{status:'x'},{status:'x'}])]);
+  const [a,b]=await (utalas?Promise.allSettled([crm,tabla]):Promise.race([Promise.allSettled([crm,tabla]),var4.then(()=>[{status:'x'},{status:'x'}])]));
   const eid='ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
   const adat={content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'};
   if(!utalas){
@@ -555,6 +575,8 @@ f.addEventListener('submit',async e=>{
   // Átutalás: akkor sikeres, ha legalább az egyik helyre (CRM vagy táblázat) bement a kérés.
   if(a.status==='fulfilled'||b.status==='fulfilled'){
     if(window.fbq)fbq('track','Lead',adat,{eventID:eid});
+    const dbk=a.status==='fulfilled'&&a.value&&a.value.dijbekero;
+    $('kesz-szoveg').textContent=dbk?'A díjbekérőt ('+dbk+') elküldtem az e-mail-címedre. Ha nem látod, nézd meg a levélszemét mappát is. A helyed akkor biztos, amikor az utalás megérkezett.':'A díjbekérőt hamarosan megkapod e-mailben. A helyed akkor biztos, amikor az utalás megérkezett.';
     siker();return;
   }
   hiba.textContent='Nem sikerült elküldeni. Nézd meg az internetkapcsolatodat, és próbáld újra. Ha nem megy, írj az info@melosakademia.hu címre.';hiba.hidden=false;
