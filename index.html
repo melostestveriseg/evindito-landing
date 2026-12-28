@@ -555,12 +555,12 @@ f.addEventListener('submit',async e=>{
     hozzajarulas:true,weboldal:'',fizetes:utalas?'utalas':'kartya',
     szamla:utalas?{nev:$('sznev').value.trim(),irsz:$('szirsz').value.trim(),telepules:$('sztel').value.trim(),cim:$('szcim').value.trim(),adoszam:$('szado').value.trim()||undefined}:undefined,
     utm:{source:q.get('utm_source')||undefined,medium:q.get('utm_medium')||undefined,campaign:q.get('utm_campaign')||undefined,content:q.get('utm_content')||undefined}
-  })}).then(r=>{if(r.status===409)return{betelt:true};if(!r.ok)throw 0;return r.json()});
+  })}).then(r=>{if(r.status===409||r.status===403)return r.json().then(j=>({stop:j.error||'Nem sikerült.'}));if(!r.ok)throw 0;return r.json()});
   const tabla=fetch(URLAP,{method:'POST',mode:'no-cors',body:d});
   // Kártyás fizetésnél legfeljebb 4 másodpercet várunk a mentésre, utána mindenképp megy tovább a fizetőoldalra.
   const var4=new Promise(r=>setTimeout(r,4000));
   const [a,b]=await (utalas?Promise.allSettled([crm,tabla]):Promise.race([Promise.allSettled([crm,tabla]),var4.then(()=>[{status:'x'},{status:'x'}])]));
-  if(a.status==='fulfilled'&&a.value&&a.value.betelt){hiba.textContent='Ez a hétvége időközben betelt. Válaszd a másik időpontot.';hiba.hidden=false;kuld.disabled=false;helyek();szamol();return}
+  if(a.status==='fulfilled'&&a.value&&a.value.stop){hiba.textContent=a.value.stop;hiba.hidden=false;kuld.disabled=false;helyek();szamol();return}
   const eid='ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
   const adat={content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'};
   if(!utalas){
