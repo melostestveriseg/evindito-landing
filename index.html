@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évindító 2027 · a Melós Akadémia eseménye · Dunakanyar</title>
+<meta name="description" content="Háromnapos vállalkozói évindító építőipari vállalkozóknak a Dunakanyarban. Árazás, ügyfélszerzés és a 2027-es terved.">
+<link rel="canonical" href="https://evindito.melosakademia.hu/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evindito.melosakademia.hu/">
+<meta property="og:title" content="Évindító 2027 · a Melós Akadémia eseménye">
+<meta property="og:description" content="Háromnapos vállalkozói évindító építőipari vállalkozóknak a Dunakanyarban. Árazás, ügyfélszerzés és a 2027-es terved.">
+<meta property="og:image" content="https://evindito.melosakademia.hu/img/lap-01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--zold:#0B1D3A;--zold2:#12305c;--krem:#f6f7f9;--arany:#FF6B00;--arany2:#0A66E8;--szoveg:#24282B;--vonal:#dde2e9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--szoveg);background:var(--krem);font:18px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+.in{max-width:1120px;margin:auto;padding:0 24px}
+.sotet{background:var(--zold);color:#fff}
+.cimke{font:700 13px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--arany2);margin:0 0 14px}
+.sotet .cimke{color:var(--arany)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:0;margin:0 0 18px;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:24px;line-height:1.2;margin-bottom:8px}
+em{font-style:normal;color:var(--arany)}
+p{margin:0 0 16px}
+.nagy{font-size:clamp(19px,2.2vw,22px)}
+.gomb{display:inline-block;background:var(--arany);color:var(--zold);padding:17px 26px;font:700 17px Inter,Arial,sans-serif;border-radius:6px;border:0;text-decoration:none;cursor:pointer}
+.gomb:hover{filter:brightness(1.08)}
+.apro{font-size:15px;opacity:.85}
+
+/* fejléc */
+.fej{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff2e;font:700 13px Inter,Arial,sans-serif;letter-spacing:.12em}
+.fej span{color:var(--arany)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;border:1px solid #ffffff30}
+.adatok{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 30px;padding:18px 0;border-top:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e}
+.adatok div{font:700 15px Inter,Arial,sans-serif;letter-spacing:.04em}
+.adatok small{display:block;font:400 13px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--arany);margin-bottom:2px}
+
+section{padding:76px 0}
+.ketto{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.ketto img{border-radius:8px;aspect-ratio:3/2;object-fit:cover}
+
+/* kérdések */
+.kerdesek{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.kerdes{background:#fff;border:1px solid var(--vonal);border-radius:8px;padding:24px}
+.kerdes p{margin:0}
+.kerdes b{display:block;font:700 26px/1.15 "Barlow Condensed",Arial,sans-serif;margin-bottom:10px}
+
+/* program */
+.napok{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.nap{border-top:3px solid var(--arany);padding-top:20px}
+.nap .cimke{margin-bottom:8px}
+.nap ul{margin:12px 0 0;padding-left:20px}
+.nap li{margin-bottom:6px}
+
+/* árak */
+.arak{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.ar{border:1px solid var(--vonal);border-radius:10px;padding:30px;background:#fff}
+.ar.kiemelt{background:var(--zold);color:#fff;border-color:var(--zold)}
+.ar .osszeg{font:700 clamp(44px,5.6vw,62px)/1 "Barlow Condensed",Arial,sans-serif;margin:6px 0 4px}
+.ar.kiemelt .osszeg{color:var(--arany)}
+.ar table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+.ar td{padding:10px 0;border-top:1px solid var(--vonal);vertical-align:top}
+.ar.kiemelt td{border-color:#ffffff2e}
+.ar td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px}
+.benne{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin:26px 0 0;padding:0;list-style:none}
+.benne li{padding-left:28px;position:relative}
+.benne li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--arany);border-bottom:3px solid var(--arany);transform:rotate(-45deg)}
+
+/* űrlap */
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:28px}
+label{display:block;font:700 14px Inter,Arial,sans-serif;letter-spacing:.04em}
+select,input[type=text],input[type=tel],input[type=email]{display:block;width:100%;margin-top:8px;font:17px Inter,Arial,sans-serif;padding:14px;border:1px solid #ffffff55;border-radius:6px;background:#fff;color:var(--szoveg)}
+.teljes{grid-column:1/-1}
+.pipa{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;letter-spacing:0}
+.pipa input{width:20px;height:20px;flex:none}
+.pipa{align-items:flex-start}
+button[disabled]{opacity:.6;cursor:default}
+output{display:block;font:700 clamp(26px,3.6vw,36px)/1.2 "Barlow Condensed",Arial,sans-serif;color:var(--arany);padding:18px 0;border-top:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e}
+textarea{width:100%;min-height:210px;font:16px/1.5 Inter,Arial,sans-serif;padding:14px;border-radius:6px;border:0;margin:20px 0 14px}
+
+/* gyik */
+details{padding:18px 0;border-bottom:1px solid var(--vonal)}
+summary{cursor:pointer;font:700 24px/1.25 "Barlow Condensed",Arial,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Arial;color:var(--arany2)}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0}
+
+footer{padding:36px 0 110px;font-size:15px;border-top:1px solid var(--vonal)}
+.alsosav{display:none}
+
+@media(max-width:820px){
+  body{font-size:17px}
+  .hero,.ketto,.arak,form{grid-template-columns:1fr}
+  .hero{gap:28px;padding:34px 0 48px}
+  .kerdesek,.napok{grid-template-columns:1fr}
+  .benne{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .ketto{gap:26px}
+  .fordit img{order:-1}
+  .alsosav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--zold);padding:12px 16px calc(12px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff2e;color:#fff;font:700 14px/1.25 Inter,Arial,sans-serif}
+  .alsosav .gomb{padding:13px 18px;font-size:15px;white-space:nowrap}
+}
+.fotok27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}.fotok27 img{width:100%;height:auto}
+img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-ratio:4/5!important;height:auto!important;object-fit:contain!important;border-radius:10px;box-shadow:0 12px 30px #001e2a24}.fotok27 img.teljeslap{margin:0 auto} .hero img.teljeslap{border:1px solid #ffffff30} .jelenet{font-style:italic;opacity:.85;max-width:520px;margin:0 0 18px;font-size:1.05rem;line-height:1.55}
+.szamold{margin-top:56px;max-width:820px}
+.kinek{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.kinek ul{margin:10px 0 0;padding-left:20px}
+.kinek li{margin:6px 0}
+@media(max-width:760px){.kinek{grid-template-columns:1fr}}
+.asztal{background:var(--zold);color:#fff;border-radius:12px;padding:26px;margin-top:26px}
+.asztal .cimke{color:var(--arany)}
+.asztal-sor{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-items:end}
+.asztal input{display:block;width:100%;margin-top:8px;font:700 20px Inter,Arial,sans-serif;padding:13px;border:0;border-radius:6px;background:#fff;color:var(--szoveg)}
+.asztal-er{font:700 clamp(24px,3.4vw,34px)/1.2 "Barlow Condensed",Arial,sans-serif;margin:20px 0 10px;padding-top:18px;border-top:1px solid #ffffff2e}
+.asztal-er b{color:var(--arany);white-space:nowrap}
+@media(max-width:820px){.asztal-sor{grid-template-columns:1fr}.asztal{padding:20px}}
+.vezeto{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.vezkep{position:relative;max-width:300px;width:100%;margin:0 auto}
+.vezkep::before{content:"";position:absolute;inset:12px -12px -12px 12px;border-radius:16px;background:var(--arany2)}
+.vezkep img{position:relative;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:16px}
+.videok{display:grid;gap:16px;margin-top:30px}
+.videok.fekvo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.videok.allo{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vid{display:block;position:relative;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--zold);cursor:pointer;aspect-ratio:16/9}
+.allo .vid{aspect-ratio:9/16}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#ffffffe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230A66E8' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;box-shadow:0 6px 18px #0005}
+.vid.megy::after{display:none}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vnev{font-weight:700;font-size:15px;margin:10px 0 0}
+.vid-idezet{font-size:15px;line-height:1.4;margin:10px 0 0}
+.idezetek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.idezetek blockquote{margin:0;padding:22px;border-radius:12px;background:var(--zold);color:#fff}
+.idezetek blockquote:nth-child(2){background:var(--arany2)}
+.idezetek p{font-weight:500;margin:0 0 12px}
+.idezetek footer{padding:0;border:0;font-size:14px;color:#ffffffcc}
+.idezetek footer b{color:#fff}
+.pontok{display:none}
+#suti{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0e1012f7;color:#fff;border-top:1px solid #ffffff1f;padding:12px 0 calc(12px + env(safe-area-inset-bottom));font-size:14px}
+#suti[hidden]{display:none}
+.suti-sor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.suti-sor p{flex:1 1 240px;margin:0;color:#ffffffbf}
+.suti-sor div{display:flex;gap:8px}
+#suti button{font:14px Inter,Arial,sans-serif;cursor:pointer}
+#suti-mi{background:none;border:0;padding:0;color:#7fb3ff;text-decoration:underline}
+#suti-nem{background:none;border:1px solid #ffffff33;color:#ffffffbf;border-radius:8px;padding:10px 16px}
+#suti-igen{background:var(--arany2);border:0;color:#fff;font-weight:700!important;border-radius:8px;padding:10px 20px}
+#suti-resz{margin:12px 0 0;padding-top:12px;border-top:1px solid #ffffff1f;font-size:12px;line-height:1.6;color:#ffffff99}
+#suti-resz a{color:#7fb3ff}
+@media(min-width:821px) and (max-width:1000px){.videok.allo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){
+  .vezeto{grid-template-columns:1fr;gap:30px}
+  .kerdesek,.napok,.fotok27,.kinek,.arak,.videok,.idezetek{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-24px;margin-right:-24px;padding:0 24px 4px;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:stretch}
+  .kerdesek::-webkit-scrollbar,.napok::-webkit-scrollbar,.fotok27::-webkit-scrollbar,.kinek::-webkit-scrollbar,.arak::-webkit-scrollbar,.videok::-webkit-scrollbar,.idezetek::-webkit-scrollbar{display:none}
+  .kerdesek>*,.napok>*,.fotok27>*,.kinek>*,.arak>*,.videok>*,.idezetek>*{flex:none;width:84%;scroll-snap-align:start}
+  .fotok27>img.teljeslap{width:78%;max-width:none;margin:0}
+  .videok.allo>div{width:60%}
+  .pontok{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+  .pontok button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#8a94a6;opacity:.45;cursor:pointer}
+  .pontok button.akt{background:var(--arany);opacity:1;width:22px;border-radius:5px}
+}
+</style>
+</head>
+<body>
+
+<div class="sotet">
+  <div class="in">
+    <div class="fej">ÉVINDÍTÓ 2027 <span>a Melós Akadémia eseménye</span></div>
+    <div class="hero">
+      <div>
+        <p class="cimke">Vállalkozói évindító · 3 nap, 2 éjszaka · Dunakanyar</p>
+        <p class="jelenet">Este fél kilenc. Kész az ajánlat, már csak a végösszeg hiányzik. Beírsz egy számot. Kitörlöd. Beírsz egy kisebbet.</p>
+        <h1>„Laci, szerinted <em>mennyiért dolgozzak?”</em></h1>
+        <p class="nagy">Ezt kérdezik tőlem a legtöbbször. Fejből nem tudom megmondani, és te sem. Három nap alatt kiszámoljuk a saját költségeidből, és köré rakjuk a 2027-es évedet.</p>
+        <div class="adatok">
+          <div><small>Tervezett időpont</small>Január 22–24. vagy február 5–7.</div>
+          <div><small>Tervezett helyszín</small>Hotel Silvanus ★★★★, Visegrád</div>
+          <div><small>Létszám</small>Legfeljebb 40 vállalkozó alkalmanként</div>
+        </div>
+        <a class="gomb" href="#arak">Megnézem, mennyibe kerül</a>
+      </div>
+      <picture><source media="(max-width:820px)" srcset="img/kor-mobil.webp"><img class="herokep" src="img/kor.webp" alt="Résztvevők körben ülnek egy nagyteremben" width="1600" height="1200"></picture>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="in">
+    <p class="cimke">Ismerős?</p>
+    <h2>Fejből mondott ár. A végén derül ki, mi maradt ki belőle.</h2>
+    <p class="nagy" style="max-width:820px">Sok építőipari vállalkozó érzésre áraz. Megnézi, mennyiért csinálja a másik, és ahhoz igazít. Közben azt nem tudja, mennyi a saját költsége.</p>
+    <p style="max-width:820px">Így minden ajánlatnál találgatsz. Ha az ügyfél azt mondja, a másik olcsóbban vállalja, nem tudod, engedhetsz-e. Vagy már most is ráfizetsz.</p>
+    <div class="kerdesek">
+      <div class="kerdes"><b>Mennyit kérjek?</b><p>Nem tudod, hogy az árad jó, kevés, vagy elkérhetnél többet is.</p></div>
+      <div class="kerdes"><b>Honnan lesz munka?</b><p>Ajánlásból jönnek a megrendelők. Ha elapad, nincs honnan pótolni.</p></div>
+      <div class="kerdes"><b>Mi lesz jövőre?</b><p>Nincs leírva, mennyit akarsz keresni 2027-ben, és ahhoz hány munka kell havonta.</p></div>
+    </div>
+    <div class="szamold">
+      <h2>Hány munkát áraztál be tavaly érzésre?</h2>
+      <p>Vedd elő az utolsó lezárt munkádat. Anyag, munkaidő, üzemanyag, szerszám, a te saját órád. Mennyi maradt?</p>
+      <p>Most gondold végig: ugyanígy áraztad a többit is. Ha idén is így számolsz, 2027 végén ugyanezt a kérdést teszed fel.</p>
+      <div class="asztal">
+        <p class="cimke">Számold ki: mennyit hagysz az asztalon?</p>
+        <div class="asztal-sor">
+          <label>Hány munkát csináltál meg tavaly?<input type="number" id="am" inputmode="numeric" min="0" value="30"></label>
+          <label>Munkánként mennyivel kérhettél volna többet? (Ft)<input type="number" id="af" inputmode="numeric" min="0" step="1000" value="20000"></label>
+        </div>
+        <p class="apro" style="margin:10px 0 0">Írd át a saját számaidra.</p>
+        <p class="asztal-er">Tavaly ennyit hagytál az asztalon: <b id="ae"></b></p>
+        <p style="margin:0">Eddig így csináltad. Ha 2027-ben is így árazol, jövőre megint ennyi marad ott. Jövőre is így akarod?</p>
+      </div>
+      <p style="margin-top:24px"><b>A hétvégén ezt a számolást csináljuk végig, a te számaiddal.</b></p>
+    </div>
+  </div>
+</section>
+
+<div class="sotet">
+<section>
+  <div class="in">
+    <p class="cimke">A három nap</p>
+    <h2>Kész tervvel mész haza, a saját számaiddal.</h2><div class="fotok27"><img class="teljeslap" src="img/lap-02.jpg" width="1080" height="1350" alt="Tízből öten nemet mondtak? Mielőtt engednél az árból, számoljuk ki, mennyi maradt nálad a másik öt munkából."><img class="teljeslap" src="img/lap-03.jpg" width="1080" height="1350" alt="Hány munka kell egy jó hónaphoz? A saját költségeidből és a bevételi célodból számoljuk ki, hány megrendelésre lesz szükséged."><img class="teljeslap" src="img/lap-04.jpg" width="1080" height="1350" alt="Honnan jött a legjobb ügyfeled? Végignézzük, hogyan talált rád, és mit tehetsz, hogy több ilyen megrendelőd legyen."></div>
+    <div class="napok">
+      <div class="nap">
+        <p class="cimke">Péntek</p>
+        <h3>Árazás</h3>
+        <ul>
+          <li>A saját költségeidből kiszámoljuk, mi az az óradíj, ami alá nem mehetsz.</li>
+          <li>Megnézzük, hogyan mondod ki az áradat az ügyfélnek úgy, hogy ne te kezdj el engedni belőle.</li>
+          <li>Készül egy ajánlatsablon előleggel, fizetési ütemezéssel és a pótmunkák kezelésével.</li>
+        </ul>
+      </div>
+      <div class="nap">
+        <p class="cimke">Szombat</p>
+        <h3>Ügyfélszerzés</h3>
+        <ul>
+          <li>Hozz laptopot. Együtt megyünk végig a beállításokon: Google-cégprofil, Facebook-oldal, hirdetési fiók.</li>
+          <li>Megnézzük, hogyan találnak rád azok, akik megfizetik az áradat, és ez mennyi munka hetente.</li>
+          <li>Átbeszéljük, miből látszik már az első beszélgetésnél, hogy érdemes-e együtt dolgoznotok.</li>
+        </ul>
+      </div>
+      <div class="nap">
+        <p class="cimke">Vasárnap</p>
+        <h3>A 2027-es terved</h3>
+        <ul>
+          <li>Mennyi bevétel kell, mennyi munkát akarsz vállalni, és milyen áron?</li>
+          <li>Az éves célt negyedévekre és hónapokra bontjuk, teendőkkel.</li>
+          <li>A terv a magánéleteddel is számol, nem csak a cégeddel.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:34px" class="apro">A programot Gungl László vezeti, meghívott előadókkal.</p>
+  </div>
+</section>
+</div>
+
+<section>
+  <div class="in ketto">
+    <img class="teljeslap" src="img/lap-05.jpg" width="1080" height="1350" alt="Te hogy mondtad meg, hogy árat emelsz? Beszéljük meg, ki hogyan mondja el a régi ügyfeleinek, hogy januártól más áron dolgozik.">
+    <div>
+      <p class="cimke">Az előadások között</p>
+      <h2>Magadra fogsz ismerni a másik történetében.</h2>
+      <p>Olyan vállalkozókkal ülsz egy asztalnál, akik ugyanazzal küzdenek, mint te. Hallod, ki hol akadt el, és kinek mi vált be.</p>
+      <p>Ezért marad idő arra, hogy kis csoportban a saját cégetekről beszéljetek. Lehet kérdezni. Lehet elakadni is.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <img class="teljeslap" src="img/lap-06.jpg" width="1080" height="1350" alt="Mit szeretnél elérni 2027 végére? Három nap alatt az éves bevételi célodtól eljutunk a konkrét havi teendőkig.">
+    <p class="apro" style="margin-top:10px">A felvételek korábbi alkalmakon készültek.</p><details><summary>Még 7 kép</summary><div class="fotok27"><img class="teljeslap" src="img/lap-07.jpg" width="1080" height="1350" alt="Már ketten vagytok. Több is marad? Számoljuk ki, mennyit kell kitermelnetek, hogy neked is megérje a bővítés."><img class="teljeslap" src="img/lap-08.jpg" width="1080" height="1350" alt="„A másik olcsóbban megcsinálja.” Mit válaszolsz ilyenkor? Átbeszéljük, hogyan mutasd meg, mit kap a megrendelő a pénzéért."><img class="teljeslap" src="img/lap-09.jpg" width="1080" height="1350" alt="Májusban tele vagy. És februárban? A te szezonodhoz igazítjuk a 2027-es tervedet, negyedévről negyedévre, hónapról hónapra."><img class="teljeslap" src="img/lap-10.jpg" width="1080" height="1350" alt="Mennyit dolgozol ingyen? Felmérés, beszerzés, utazás. Nézzük meg, mennyi időd megy el rájuk, és ki fizeti meg."><img class="teljeslap" src="img/lap-11.jpg" width="1080" height="1350" alt="Mit lát belőled, aki rád keres? Egy saját munkádból készítünk egy posztot és egy rövid videóhoz is megírjuk a vázlatot."><img class="teljeslap" src="img/lap-12.jpg" width="1080" height="1350" alt="„Nálatok is ugyanez van?” Mondd el, hol akadtál el. Lehet, hogy a melletted ülő vállalkozó már talált rá megoldást."><img class="teljeslap" src="img/lap-13.jpg" width="1080" height="1350" alt="Mikor fér bele egy hét szabadság? Vedd elő a naptáradat. A munkák mellett a pihenésnek is helyet hagyunk az éves tervben."></div></details>
+  </div>
+</section>
+
+<div class="sotet">
+<section>
+  <div class="in ketto" style="align-items:start">
+    <div>
+      <p class="cimke">Hotel Silvanus ★★★★ · Visegrád</p>
+      <h2>A párod is veled jöhet.</h2><img class="teljeslap" src="img/lap-14.jpg" width="1080" height="1350" alt="Kivel beszéled meg, ha gond van a cégnél? Az előadások után, vacsora mellett is jut idő beszélgetni a többi vállalkozóval.">
+    </div>
+    <div>
+      <p class="nagy">Együtt reggelizünk, együtt ebédelünk, együtt vacsorázunk, együtt wellnessezünk. Csak az oktatáson nem vesz részt: amíg te a terveden dolgozol, ő pihen.</p>
+      <p>Ha egyedül jössz, ugyanúgy számítunk rád.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section style="padding-bottom:0">
+  <div class="in vezeto">
+    <div class="vezkep"><img src="img/laci.webp" alt="Gungl László sötétkék pólóban előad egy vetített dia előtt" width="600" height="750" loading="lazy"></div>
+    <div>
+      <p class="cimke">Ki vezeti?</p>
+      <h2>Gungl László</h2>
+      <p class="nagy">„Gyerekkorom óta az építőiparban vagyok. Rengeteg pénzt buktam, és sokat hibáztam. De a sebek nyalogatása helyett mindig a felállást választottam. Ezért építem a Melóst.”</p>
+      <p class="apro"><b>Gungl László</b> · a Melós Akadémia vezetője</p>
+    </div>
+  </div>
+</section>
+
+<section id="velemenyek">
+  <div class="in">
+    <p class="cimke">Rólunk mondták</p>
+    <h2>Ők már részt vettek a Melós Akadémián.</h2>
+    <div class="videok fekvo">
+      <div><button class="vid" data-v="1205817889" aria-label="Lejátszás: Farkas Ferenc"><img src="img/vimeo-1205817889.webp" alt="" loading="lazy"></button><p class="vnev">Farkas Ferenc</p></div>
+      <div><button class="vid" data-v="1205817891" aria-label="Lejátszás: Illés Tamás"><img src="img/vimeo-1205817891.webp" alt="" loading="lazy"></button><p class="vnev">Illés Tamás</p></div>
+      <div><button class="vid" data-v="1205817890" aria-label="Lejátszás: Riportok a csapatépítőről"><img src="img/vimeo-1205817890.webp" alt="" loading="lazy"></button><p class="vnev">Riportok a csapatépítőről</p></div>
+    </div>
+    <div class="videok allo">
+      <div><button class="vid" data-v="1236008682" data-h="b54d53b0d6" aria-label="Lejátszás: Szalontai Dániel"><img src="img/vimeo-1236008682.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Kicsit szkeptikusan álltam ehhez a dologhoz. […] Az ember ne kiadásként fogja fel, hanem befektetésként.”</p><p class="vnev">Szalontai Dániel</p></div>
+      <div><button class="vid" data-v="1236008681" data-h="4843aae94c" aria-label="Lejátszás: Gajdos Ákos"><img src="img/vimeo-1236008681.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Már az első alkalom után be tudtam építeni néhány dolgot a vállalkozásba.”</p><p class="vnev">Gajdos Ákos</p></div>
+      <div><button class="vid" data-v="1236008679" data-h="aca0173610" aria-label="Lejátszás: Németh Gábor"><img src="img/vimeo-1236008679.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Beleástuk magunkat az anyagi dolgokba, mennyibe kerül egy embernek a munkadíja órásra lebontva.”</p><p class="vnev">Németh Gábor</p></div>
+      <div><button class="vid" data-v="1236018575" data-h="4ad8dc2205" aria-label="Lejátszás: Csete Tamás"><img src="img/vimeo-1236018575.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Szerintem nem feleslegesen adtam ki semmire a pénzt.”</p><p class="vnev">Csete Tamás</p></div>
+      <div><button class="vid" data-v="1236012089" data-h="a65a7328d0" aria-label="Lejátszás: Stróbl Ferenc"><img src="img/vimeo-1236012089.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Azt gondolom, hogy minden vállalkozónak részt kellene venni egy ilyenen.”</p><p class="vnev">Stróbl Ferenc</p></div>
+      <div><button class="vid" data-v="1236008680" data-h="f3e141bebf" aria-label="Lejátszás: Balogh Patrik"><img src="img/vimeo-1236008680.webp" alt="" loading="lazy"></button><p class="vid-idezet">„Én szomjaztam már egy ilyen csapatra.”</p><p class="vnev">Balogh Patrik</p></div>
+    </div>
+    <div class="idezetek">
+      <blockquote><p>„Már nincs ez a félsz, nincs az a félelem, hogy mit szól a megrendelő. […] Ezt ide tudom kötni, hogy határozottan megérte.”</p><footer><b>Illés Tamás</b> · a Melós Akadémia résztvevője</footer></blockquote>
+      <blockquote><p>„Laci meg ezt az egészet úgy átszelektálja nekünk, […] hogy pont azt kapjuk belőle, ami kell nekünk.”</p><footer><b>Farkas Ferenc</b> · a Melós Akadémia résztvevője</footer></blockquote>
+      <blockquote><p>„Mindannyiunkban ott van a szikra, csak kellett valaki, aki megfújja, és legyen belőle egy futótűz. Te ezt csináltad velünk.”</p><footer><b>Illés Tamás</b> · a Melós Akadémia résztvevője</footer></blockquote>
+    </div>
+    <p class="apro" style="margin-top:22px">A videók és az idézetek a Melós Akadémia résztvevőitől származnak, korábbi alkalmakról.</p>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <p class="cimke">Kinek szól ez a hétvége?</p>
+    <div class="kinek">
+      <div class="kerdes"><b>Neked szól, ha</b>
+        <ul>
+          <li>építőipari vállalkozó vagy, és te adod az árat,</li>
+          <li>hajlandó vagy elhozni a saját számaidat: költségek, legutóbbi ajánlatok,</li>
+          <li>három napra le tudod tenni a telefont.</li>
+        </ul>
+      </div>
+      <div class="kerdes"><b>Nem neked szól, ha</b>
+        <ul>
+          <li>kész árlistát vársz, amit csak le kell másolni,</li>
+          <li>pihenni jönnél, a programot kihagynád.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="szamold">
+      <h2>Amit nem ígérek</h2>
+      <p>Nem ígérem, hogy többet fogsz keresni. Azt sem, hogy hétfőn több ügyfeled lesz.</p>
+      <p>Azt ígérem, hogy vasárnap délután a saját számaidból kiszámolt árral és egy leírt 2027-es tervvel ülsz autóba. És hogy képes leszel magadnak szerezni az ügyfeleket, nem csak várni, hogy ajánljon valaki. Hogy mit kezdesz vele, az a te döntésed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="arak" style="background:#e9edf3">
+  <div class="in">
+    <p class="cimke">Árak</p>
+    <h2>Mennyibe kerül a hétvége?</h2>
+    <p style="max-width:780px">A teljes ár egy főre szól, kétágyas szobában, szobatárssal, akit mi osztunk melléd. Benne van a háromnapos program, a szállás és az ellátás.</p>
+    <div class="arak">
+      <div class="ar">
+        <p class="cimke">Teljes hétvége</p>
+        <div class="osszeg">254 900 Ft</div>
+        <p class="apro">egy főre, kétágyas szobában, szobatárssal (mi osztjuk be)</p>
+        <table>
+          <tr><td>Saját szobában a teljes hétvége</td><td>304 900 Ft</td></tr>
+          <tr><td>Ketten egy szobában, a párod csak pihen (kettőtöknek összesen)</td><td>359 900 Ft</td></tr>
+        </table>
+      </div>
+      <div class="ar kiemelt">
+        <p class="cimke">Akadémistáknak</p>
+        <div class="osszeg">174 900 Ft</div>
+        <p class="apro">egy főre, kétágyas szobában, szobatárssal (mi osztjuk be)</p>
+        <table>
+          <tr><td>Saját szobában a teljes hétvége</td><td>224 900 Ft</td></tr>
+          <tr><td>Ketten egy szobában, a párod csak pihen (kettőtöknek összesen)</td><td>279 900 Ft</td></tr>
+        </table>
+      </div>
+    </div>
+    <ul class="benne">
+      <li>Háromnapos program meghívott előadókkal</li>
+      <li>Két éjszaka szállás</li>
+      <li>Két reggeli, három ebéd, két vacsora</li>
+      <li>Wellness</li>
+      <li>Idegenforgalmi adó</li>
+    </ul>
+    <p class="apro" style="margin-top:24px">A parkolás és az italok külön fizetendők. Az árak bruttó árak. Az árak a tervezett árak. Ha a helyszín véglegesítésekor változnak, fizetés előtt megírom.</p>
+  </div>
+</section>
+
+<div class="sotet">
+<section id="jelentkezes">
+  <div class="in" style="max-width:860px">
+    <p class="cimke">Előzetes jelentkezés</p>
+    <h2>Melyik hétvége lenne jó neked?</h2>
+    <p>Most a létszámot mérem fel. Ez nem foglalás, és fizetned sem kell. Aki jelentkezik, az kapja meg elsőként a végleges helyszínt és időpontot.</p>
+    <form id="f">
+      <label>Melyik hétvége?
+        <select id="nap" required>
+          <option value="">Válassz</option>
+          <option>2027. január 22–24.</option>
+          <option>2027. február 5–7.</option>
+        </select>
+      </label>
+      <label>Akadémista vagy?
+        <select id="jegy">
+          <option>Nem vagyok akadémista</option>
+          <option>Akadémista vagyok</option>
+        </select>
+      </label>
+      <label class="teljes">Hogyan érkeznél?
+        <select id="szoba">
+          <option>Kétágyas szobában, szobatárssal</option>
+          <option>Saját szobában, egyedül</option>
+          <option>A párommal, ő csak pihen</option>
+        </select>
+      </label>
+      <label>Teljes neved
+        <input type="text" id="nev" autocomplete="name" required>
+      </label>
+      <label>Telefonszámod
+        <input type="tel" id="tel" autocomplete="tel" required>
+      </label>
+      <label class="teljes">E-mail-címed
+        <input type="email" id="email" autocomplete="email" required>
+      </label>
+      <input type="text" id="weboldal" name="weboldal" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="teljes pipa"><input type="checkbox" id="mas"> A másik időpont is jó nekem.</label>
+      <label class="teljes pipa"><input type="checkbox" id="hozz" required> <span>Hozzájárulok, hogy a megadott adataimat a Melós Akadémia az Évindítóval kapcsolatos tájékoztatáshoz kezelje. <a href="https://www.melosakademia.hu/adatkezeles" target="_blank" rel="noopener" style="color:var(--arany)">Adatkezelési tájékoztató</a></span></label>
+      <output class="teljes" id="osszeg" aria-live="polite"></output>
+      <div class="teljes"><button class="gomb" id="kuld">Elküldöm az érdeklődésemet</button></div>
+      <p class="teljes" id="hiba" role="alert" hidden style="margin:0;color:#ffb4a8;font-weight:700"></p>
+    </form>
+    <div id="kesz" hidden>
+      <h2 style="margin-top:28px">Köszönöm, megkaptam!</h2>
+      <p class="nagy">Felírtalak. Amint megvan a végleges helyszín és időpont, írok a részletekkel. Addig nincs teendőd.</p>
+      <p>Laci</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section>
+  <div class="in ketto">
+    <img class="teljeslap" src="img/lap-15.jpg" width="1080" height="1350" alt="Elkérhettem volna érte többet is? Ha hónapokra előre betelt a naptárad, nézzük meg, mikor érdemes magasabb árat mondanod.">
+    <div>
+      <p class="cimke">Gyakori kérdések</p>
+      <details><summary>Kinek szól a hétvége?</summary><p>Építőipari vállalkozóknak, akik tudni akarják, mennyiért érdemes dolgozniuk, és honnan lesz hozzá elég megrendelésük.</p></details>
+      <details><summary>Kell hozzá akadémistának lennem?</summary><p>Nem. Akadémistáknak kedvezményes az ár, de bárki jöhet.</p></details>
+      <details><summary>Mindkét hétvégére el kell jönnöm?</summary><p>Nem, elég az egyikre. Mindkét alkalmon ugyanaz a program.</p></details>
+      <details><summary>Mit hozzak magammal?</summary><p>Laptopot, a legutóbbi ajánlataidat és a költségeidet. A saját számaiddal dolgozunk.</p></details>
+      <details><summary>Jöhetek egyedül?</summary><p>Igen. A kétágyas ár szobatárssal érvényes, a szobatársat mi osztjuk melléd. Saját szobát is kérhetsz, annak külön ára van.</p></details>
+      <details><summary>Mit csinál a párom, amíg én a programon vagyok?</summary><p>Pihen a wellnessben. A reggelinél, az ebédnél, a vacsoránál és a wellnessben együtt vagytok a társasággal. Csak az oktatáson nem vesz részt.</p></details>
+      <details><summary>Hogyan fizetek?</summary><p>A részleteket a helyszín és az időpont véglegesítése után írom meg mindenkinek, aki jelentkezett.</p></details>
+      <details><summary>Mi van, ha jelentkeztem, de mégsem tudok jönni?</summary><p>Az előzetes jelentkezés semmire nem kötelez.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    Gungl László · Melós Akadémia · <a href="mailto:info@melosakademia.hu" style="color:inherit">info@melosakademia.hu</a><br>
+    <button type="button" id="suti-ujra" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Süti-beállítások</button><br>
+    <span class="apro">A fotók korábbi akadémiai alkalmakon készültek. A helyszín és az időpontok egyeztetés alatt állnak.</span>
+  </div>
+</footer>
+
+<div id="suti" role="region" aria-label="Sütik" hidden>
+  <div class="in">
+    <div class="suti-sor">
+      <p>Sütiket használunk a hirdetéseink méréséhez. <button type="button" id="suti-mi">Mit jelent ez?</button></p>
+      <div><button type="button" id="suti-nem">Elutasítom</button><button type="button" id="suti-igen">Elfogadom</button></div>
+    </div>
+    <p id="suti-resz" hidden>A Meta Pixel csak az elfogadás után indul el. A Meta Pixellel a hirdetéseink hatékonyságát mérjük. Elutasítás esetén az oldal ugyanúgy működik. Részletek az <a href="https://www.melosakademia.hu/adatkezeles" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a>.</p>
+  </div>
+</div>
+<div class="alsosav"><span>Január 22–24. vagy február 5–7.<br>Dunakanyar</span><a class="gomb" href="#jelentkezes">Érdekel</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const f=$('f'),nap=$('nap'),jegy=$('jegy'),mas=$('mas'),szoba=$('szoba'),osszeg=$('osszeg'),kesz=$('kesz'),nev=$('nev'),tel=$('tel');
+const ARAK=[[254900,174900],[304900,224900],[359900,279900]];
+const ft=n=>n.toLocaleString('hu-HU').replace(/\u00a0|\u202f/g,' ')+' Ft';
+function szamol(){
+  const n=szoba.selectedIndex,m=jegy.selectedIndex;
+  osszeg.textContent='Várható teljes összeg '+(n>1?'kettőtöknek':'egy főre')+': '+ft(ARAK[n][m]);
+}
+f.addEventListener('change',szamol);szamol();
+const am=$('am'),af=$('af'),ae=$('ae');function asztal(){ae.textContent=ft(Math.max(0,Math.round((+am.value||0)*(+af.value||0))))}
+am.addEventListener('input',asztal);af.addEventListener('input',asztal);asztal();
+const hiba=$('hiba'),kuld=$('kuld');
+const q=new URLSearchParams(location.search);
+const CRM='https://web-production-8363e.up.railway.app/api/evindito';
+const URLAP='https://docs.google.com/forms/d/e/1FAIpQLSdlj1RyfmyClFRzrkPu7rvxW5cmuX3Xrr4hl_Mxyx3BQMXcjg/formResponse';
+const SZOBAK=['Kétágyas szobában, szobatárssal: akadémista 174 900 Ft, külsős 254 900 Ft','Saját szobában, egyedül: akadémista 224 900 Ft, külsős 304 900 Ft','Párban, a párom pihen: akadémista 279 900 Ft, külsős 359 900 Ft'];
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  hiba.hidden=true;kuld.disabled=true;kuld.textContent='Küldöm…';
+  const siker=()=>{f.hidden=true;kesz.hidden=false;kesz.scrollIntoView({block:'center'})};
+  if($('weboldal').value){siker();return}
+  const utm=['source','medium','campaign','content'].map(k=>q.get('utm_'+k)?k+'='+q.get('utm_'+k):'').filter(Boolean).join(', ');
+  const d=new URLSearchParams();
+  d.append('entry.858010110',mas.checked?'Mindkettő jó':(nap.selectedIndex===1?'Csak a január 22–24.':'Csak a február 5–7.'));
+  d.append('entry.1140050234',SZOBAK[szoba.selectedIndex]);
+  d.append('entry.778829603',jegy.selectedIndex===1?'Igen':'Nem');
+  d.append('entry.360161311',nev.value.trim());
+  d.append('entry.221026802',tel.value.trim());
+  d.append('entry.1064354503',$('email').value.trim());
+  d.append('entry.1230675010','Az evindito.melosakademia.hu oldalról jelentkezett.'+(utm?' Forrás: '+utm:''));
+  const erk=['szobatars','sajat','par'][szoba.selectedIndex];
+  const crm=fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    nev:nev.value.trim(),email:$('email').value.trim(),telefon:tel.value.trim(),
+    idopont:nap.selectedIndex===1?'jan':'feb',masikIsJo:mas.checked,akademista:jegy.selectedIndex===1,erkezes:erk,
+    hozzajarulas:true,weboldal:'',
+    utm:{source:q.get('utm_source')||undefined,medium:q.get('utm_medium')||undefined,campaign:q.get('utm_campaign')||undefined,content:q.get('utm_content')||undefined}
+  })}).then(r=>{if(!r.ok)throw 0});
+  const tabla=fetch(URLAP,{method:'POST',mode:'no-cors',body:d});
+  const [a,b]=await Promise.allSettled([crm,tabla]);
+  // A jelentkezés akkor sikeres, ha legalább az egyik helyre (CRM vagy táblázat) bement.
+  if(a.status==='fulfilled'||b.status==='fulfilled'){
+    // Meta Pixel: a konverzió CSAK itt, elküldött jelentkezésnél sül el (és csak ha elfogadta a sütit).
+    if(window.fbq)fbq('track','Lead',{content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'},{eventID:'ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});
+    siker();return;
+  }
+  hiba.textContent='Nem sikerült elküldeni. Nézd meg az internetkapcsolatodat, és próbáld újra. Ha nem megy, írj az info@melosakademia.hu címre.';hiba.hidden=false;
+  kuld.disabled=false;kuld.textContent='Elküldöm az érdeklődésemet';
+});
+// Süti-sáv: a Meta Pixel csak „Elfogadom” után töltődik be.
+const PIXEL='730737236530824',suti=$('suti');
+function pixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView')}
+let dontes=null;try{dontes=localStorage.getItem('suti')}catch{}
+if(dontes==='igen')pixel();else if(dontes!=='nem')suti.hidden=false;
+function sutiDont(v){try{localStorage.setItem('suti',v)}catch{}suti.hidden=true;if(v==='igen')pixel()}
+$('suti-igen').onclick=()=>sutiDont('igen');$('suti-nem').onclick=()=>sutiDont('nem');
+$('suti-mi').onclick=()=>{const r=$('suti-resz');r.hidden=!r.hidden};
+$('suti-ujra').onclick=()=>{suti.hidden=false};
+document.querySelectorAll('.kerdesek,.napok,.fotok27,.kinek,.arak,.videok,.idezetek').forEach(s=>{
+  const k=[...s.children];if(k.length<2)return;
+  const p=document.createElement('div');p.className='pontok';
+  const g=k.map((e,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. lap');b.onclick=()=>s.scrollTo({left:e.offsetLeft-s.offsetLeft-24,behavior:'smooth'});p.appendChild(b);return b});
+  s.after(p);
+  const fr=()=>{let j=0,m=1e9;const x=s.getBoundingClientRect().left+24;k.forEach((e,i)=>{const d=Math.abs(e.getBoundingClientRect().left-x);if(d<m){m=d;j=i}});if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4)j=k.length-1;g.forEach((b,i)=>b.classList.toggle('akt',i===j))};
+  s.addEventListener('scroll',fr,{passive:true});fr();
+});
+document.querySelectorAll('.vid').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('megy'))return;
+  b.classList.add('megy');
+  b.innerHTML='<iframe src="https://player.vimeo.com/video/'+b.dataset.v+'?'+(b.dataset.h?'h='+b.dataset.h+'&':'')+'autoplay=1&title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+b.getAttribute('aria-label')+'"></iframe>';
+}));
+</script>
+</body>
+</html>
