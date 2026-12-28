@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Megvan a helyed · Évindító 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--zold:#0B1D3A;--zold2:#12305c;--krem:#f6f7f9;--arany:#FF6B00;--arany2:#0A66E8;--szoveg:#24282B;--vonal:#dde2e9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--szoveg);background:var(--krem);font:18px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.in{max-width:860px;margin:auto;padding:0 24px}
+.sotet{background:var(--zold);color:#fff}
+.cimke{font:700 13px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--arany);margin:0 0 14px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;margin:0 0 18px;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,76px)}
+h2{font-size:clamp(28px,4vw,40px)}
+em{font-style:normal;color:var(--arany)}
+p{margin:0 0 16px}
+.nagy{font-size:clamp(19px,2.2vw,22px)}
+.fej{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff2e;font:700 13px Inter,Arial,sans-serif;letter-spacing:.12em}
+.fej span{color:var(--arany)}
+.fej a{color:inherit;text-decoration:none}
+.teteje{padding:56px 0 110px}
+.pipa{width:64px;height:64px;border-radius:50%;background:var(--arany);display:grid;place-items:center;margin-bottom:26px}
+.pipa svg{width:32px;height:32px}
+.jegy{background:#fff;border:1px solid var(--vonal);border-radius:10px;margin-top:-64px;box-shadow:0 18px 40px #0b1d3a1f;overflow:hidden}
+.jegy dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.jegy div{padding:22px 24px;border-right:1px solid var(--vonal)}
+.jegy div:last-child{border-right:0}
+.jegy dt{font:700 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--arany2);margin-bottom:4px}
+.jegy dd{margin:0;font:700 24px/1.2 "Barlow Condensed",Arial,sans-serif}
+section{padding:56px 0 72px}
+ol{list-style:none;margin:26px 0 0;padding:0;counter-reset:l}
+ol li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--vonal)}
+ol li::before{content:counter(l);width:44px;height:44px;border-radius:50%;background:var(--zold);color:#fff;display:grid;place-items:center;font:700 22px "Barlow Condensed",Arial,sans-serif}
+ol b{display:block;font:700 24px/1.2 "Barlow Condensed",Arial,sans-serif;margin-bottom:4px}
+ol p{margin:0}
+.vissza{margin-top:34px;font-size:16px}
+.vissza a{color:var(--arany2)}
+footer{background:var(--zold);color:#ffffffb3;padding:28px 0;font-size:14px}
+@media(max-width:640px){
+  body{font-size:17px}
+  .teteje{padding:40px 0 96px}
+  .jegy dl{grid-template-columns:1fr}
+  .jegy div{border-right:0;border-bottom:1px solid var(--vonal);padding:16px 20px}
+  .jegy div:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="sotet">
+  <div class="in">
+    <div class="fej"><a href="/">ÉVINDÍTÓ 2027</a><span>A MELÓS AKADÉMIA ESEMÉNYE</span></div>
+    <div class="teteje">
+      <div class="pipa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1D3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <p class="cimke">Sikeres fizetés</p>
+      <h1>Megvan <em>a helyed.</em></h1>
+      <p class="nagy" style="max-width:620px;margin:0">Köszönöm, a befizetésed megérkezett. Ezzel biztosítottad a helyedet az Évindítón.</p>
+    </div>
+  </div>
+</div>
+<div class="in">
+  <div class="jegy" id="jegy" hidden>
+    <dl>
+      <div id="d-nap" hidden><dt>Hétvége</dt><dd id="nap"></dd></div>
+      <div><dt>Így érkezel</dt><dd id="csomag"></dd></div>
+      <div><dt>Befizetve</dt><dd id="ar"></dd></div>
+    </dl>
+  </div>
+</div>
+<section>
+  <div class="in">
+    <h2>Mi történik most?</h2>
+    <ol>
+      <li><div><b>A számlát e-mailben kapod meg</b><p>Arra a címre megy, amit a fizetésnél megadtál. Ha nem látod, nézd meg a levélszemét mappát is.</p></div></li>
+      <li><div><b>Lefoglalom a helyszínt</b><p>A helyszínt a befizetett létszámmal foglalom le. A tervezett helyszín a Hotel Silvanus Visegrádon. Amint megvan a foglalás, e-mailben megírom a részleteket.</p></div></li>
+      <li><div><b>Ha a rendezvény elmarad, visszakapod a pénzed</b><p>Ebben az esetben a teljes befizetett összeget visszautalom.</p></div></li>
+    </ol>
+    <p class="vissza">Kérdésed van? Írj az <a href="mailto:info@melosakademia.hu">info@melosakademia.hu</a> címre. · <a href="/">Vissza az esemény oldalára</a></p>
+  </div>
+</section>
+<footer><div class="in">Évindító 2027 · a Melós Akadémia eseménye</div></footer>
+<script>
+const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const CSOMAG={szobatars:'Kétágyas szobában, szobatárssal',sajat:'Saját szobában, egyedül',par:'Párban, két főre'};
+const ARAK={szobatars:[254900,174900],sajat:[304900,224900],par:[359900,279900]};
+const cs=q.get('cs')||'',csomag=q.get('csomag'),ar=+q.get('ar');
+const jo=!!CSOMAG[csomag]&&ARAK[csomag].includes(ar);
+if(jo){
+  $('csomag').textContent=CSOMAG[csomag];
+  $('ar').textContent=ar.toLocaleString('hu-HU').replace(/\u00a0|\u202f/g,' ')+' Ft';
+  try{const r=JSON.parse(localStorage.getItem('ev_rendeles')||'null');
+    if(r&&r.csomag===csomag&&r.ar===ar){$('nap').textContent=r.nap==='jan'?'Január 22–24.':'Február 5–7.';$('d-nap').hidden=false}}catch{}
+  if($('d-nap').hidden)document.querySelector('.jegy dl').style.gridTemplateColumns='1fr 1fr';
+  $('jegy').hidden=false;
+}
+// Meta Pixel: a vásárlás (Purchase) csak itt sül el, és csak akkor, ha a Stripe valódi fizetésről irányított ide
+// (cs_ kezdetű azonosító), az összeg a hat ár egyike, a látogató elfogadta a sütiket, és ezt a fizetést még nem jelentettük.
+let suti=null,volt=null;try{suti=localStorage.getItem('suti');volt=localStorage.getItem('ev_vasarlas')}catch{}
+if(jo&&/^cs_(live|test)_/.test(cs)&&suti==='igen'&&volt!==cs){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','730737236530824');fbq('track','PageView');
+  fbq('track','Purchase',{content_name:'Évindító 2027',content_category:csomag,value:ar,currency:'HUF'},{eventID:cs});
+  try{localStorage.setItem('ev_vasarlas',cs)}catch{}
+}
+</script>
+</body>
+</html>

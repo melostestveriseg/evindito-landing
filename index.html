@@ -183,7 +183,7 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
         <h1>„Laci, szerinted <em>mennyiért dolgozzak?”</em></h1>
         <p class="nagy">Ezt kérdezik tőlem a legtöbbször. Fejből nem tudom megmondani, és te sem. Három nap alatt kiszámoljuk a saját költségeidből, és köré rakjuk a 2027-es évedet.</p>
         <div class="adatok">
-          <div><small>Tervezett időpont</small>Január 22–24. vagy február 5–7.</div>
+          <div><small>Időpont</small>Január 22–24. vagy február 5–7.</div>
           <div><small>Tervezett helyszín</small>Hotel Silvanus ★★★★, Visegrád</div>
           <div><small>Létszám</small>Legfeljebb 40 vállalkozó alkalmanként</div>
           <div><small>Ár, minden benne van</small>254 900 Ft-tól · akadémistáknak 174 900 Ft-tól</div>
@@ -394,16 +394,16 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
       <li>Wellness</li>
       <li>Idegenforgalmi adó</li>
     </ul>
-    <p class="apro" style="margin-top:24px">A parkolás és az italok külön fizetendők. Az árak bruttó, tervezett árak. Ha a helyszín véglegesítésekor változnak, fizetés előtt megírom.</p>
+    <p class="apro" style="margin-top:24px">A parkolás és az italok külön fizetendők. Az árak bruttó árak.</p>
   </div>
 </section>
 
 <div class="sotet">
 <section id="jelentkezes">
   <div class="in" style="max-width:860px">
-    <p class="cimke">Előzetes jelentkezés</p>
-    <h2>Melyik hétvége lenne jó neked?</h2>
-    <p>Most a létszámot mérem fel. Ez nem foglalás, és fizetned sem kell. Aki jelentkezik, az kapja meg elsőként a végleges helyszínt és időpontot.</p>
+    <p class="cimke">Helyfoglalás</p>
+    <h2>Foglald le a helyed</h2>
+    <p>Válaszd ki a hétvégét és azt, hogyan érkezel, add meg az adataidat, és fizesd ki a részvételt. A helyedet a befizetéssel biztosítod. Ha a rendezvény elmarad, a teljes összeget visszakapod.</p>
     <form id="f">
       <label>Melyik hétvége?
         <select id="nap" required>
@@ -431,19 +431,26 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
       <label>Telefonszámod
         <input type="tel" id="tel" autocomplete="tel" required>
       </label>
-      <label class="teljes">E-mail-címed
+      <label>E-mail-címed
         <input type="email" id="email" autocomplete="email" required>
+      </label>
+      <label>Hogyan fizetsz?
+        <select id="fiz">
+          <option>Bankkártyával, most</option>
+          <option>Átutalással, díjbekérőt kérek</option>
+        </select>
       </label>
       <input type="text" id="weboldal" name="weboldal" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="teljes pipa"><input type="checkbox" id="mas"> A másik időpont is jó nekem.</label>
       <label class="teljes pipa"><input type="checkbox" id="hozz" required> <span>Hozzájárulok, hogy a megadott adataimat a Melós Akadémia az Évindítóval kapcsolatos tájékoztatáshoz kezelje. <a href="https://www.melosakademia.hu/adatkezeles" target="_blank" rel="noopener" style="color:var(--arany)">Adatkezelési tájékoztató</a></span></label>
       <output class="teljes" id="osszeg" aria-live="polite"></output>
-      <div class="teljes"><button class="gomb" id="kuld">Elküldöm az érdeklődésemet</button></div>
+      <div class="teljes"><button class="gomb" id="kuld">Tovább a fizetéshez</button></div>
+      <p class="teljes apro" id="fizinfo" style="margin:0"></p>
       <p class="teljes" id="hiba" role="alert" hidden style="margin:0;color:#ffb4a8;font-weight:700"></p>
     </form>
     <div id="kesz" hidden>
       <h2 style="margin-top:28px">Köszönöm, megkaptam!</h2>
-      <p class="nagy">Felírtalak. Hamarosan felhívunk a megadott számon, és megbeszéljük a részleteket. Addig nincs teendőd.</p>
+      <p class="nagy">E-mailben küldöm a díjbekérőt az utaláshoz. A helyed akkor biztos, amikor az utalás megérkezett.</p>
       <p>Laci</p>
     </div>
   </div>
@@ -456,13 +463,13 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
     <div>
       <p class="cimke">Gyakori kérdések</p>
       <details><summary>Kinek szól a hétvége?</summary><p>Építőipari vállalkozóknak, akik tudni akarják, mennyiért érdemes dolgozniuk, és honnan lesz hozzá elég megrendelésük.</p></details>
-      <details><summary>Kell hozzá akadémistának lennem?</summary><p>Nem. Akadémistáknak kedvezményes az ár, de bárki jöhet.</p></details>
+      <details><summary>Kell hozzá akadémistának lennem?</summary><p>Nem. Akadémistáknak kedvezményes az ár, de bárki jöhet. Az akadémista árat a befizetés után ellenőrizzük.</p></details>
       <details><summary>Mindkét hétvégére el kell jönnöm?</summary><p>Nem, elég az egyikre. Mindkét alkalmon ugyanaz a program.</p></details>
       <details><summary>Mit hozzak magammal?</summary><p>Laptopot, a legutóbbi ajánlataidat és a költségeidet. A saját számaiddal dolgozunk.</p></details>
       <details><summary>Jöhetek egyedül?</summary><p>Igen. A kétágyas ár szobatárssal érvényes, a szobatársat mi osztjuk melléd. Saját szobát is kérhetsz, annak külön ára van.</p></details>
       <details><summary>Mit csinál a párom, amíg én a programon vagyok?</summary><p>Pihen a wellnessben. A reggelinél, az ebédnél, a vacsoránál és a wellnessben együtt vagytok a társasággal. Csak az oktatáson nem vesz részt.</p></details>
-      <details><summary>Hogyan fizetek?</summary><p>A részleteket a helyszín és az időpont véglegesítése után írom meg mindenkinek, aki jelentkezett.</p></details>
-      <details><summary>Mi van, ha jelentkeztem, de mégsem tudok jönni?</summary><p>Az előzetes jelentkezés semmire nem kötelez.</p></details>
+      <details><summary>Hogyan fizetek?</summary><p>Bankkártyával itt az oldalon, vagy átutalással, díjbekérő alapján. A helyedet a befizetéssel biztosítod. A számlát e-mailben kapod meg.</p></details>
+      <details><summary>Mi van, ha elmarad a rendezvény?</summary><p>Akkor a teljes befizetett összeget visszakapod.</p></details>
     </div>
   </div>
 </section>
@@ -471,7 +478,7 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
   <div class="in">
     Gungl László · Melós Akadémia · <a href="mailto:info@melosakademia.hu" style="color:inherit">info@melosakademia.hu</a><br>
     <button type="button" id="suti-ujra" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Süti-beállítások</button><br>
-    <span class="apro">A fotók korábbi akadémiai alkalmakon készültek. A helyszín és az időpontok tervezettek, a foglalás még nincs véglegesítve.</span>
+    <span class="apro">A fotók korábbi akadémiai alkalmakon készültek. A helyszínt a befizetett létszámmal foglalom le. Ha a rendezvény elmarad, a teljes befizetett összeget visszakapod.</span>
   </div>
 </footer>
 
@@ -484,28 +491,33 @@ img.teljeslap{display:block;width:100%;max-width:460px;margin:12px auto;aspect-r
     <p id="suti-resz" hidden>A Meta Pixel csak az elfogadás után indul el. A Meta Pixellel a hirdetéseink hatékonyságát mérjük. Elutasítás esetén az oldal ugyanúgy működik. Részletek az <a href="https://www.melosakademia.hu/adatkezeles" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a>.</p>
   </div>
 </div>
-<div class="alsosav"><span>Január 22–24. vagy február 5–7.<br>Dunakanyar</span><a class="gomb" href="#jelentkezes">Érdekel</a></div>
+<div class="alsosav"><span>Január 22–24. vagy február 5–7.<br>Dunakanyar</span><a class="gomb" href="#jelentkezes">Lefoglalom</a></div>
 
 <script>
 const $=id=>document.getElementById(id);
-const f=$('f'),nap=$('nap'),jegy=$('jegy'),mas=$('mas'),szoba=$('szoba'),osszeg=$('osszeg'),kesz=$('kesz'),nev=$('nev'),tel=$('tel');
+const f=$('f'),nap=$('nap'),jegy=$('jegy'),mas=$('mas'),szoba=$('szoba'),osszeg=$('osszeg'),kesz=$('kesz'),nev=$('nev'),tel=$('tel'),fiz=$('fiz'),fizinfo=$('fizinfo'),kuld=$('kuld');
+// Stripe fizetőlinkek (Gungl László EV): [csomag][0 = teljes ár, 1 = akadémista ár]
+const FIZETO=[['9B6aEZgIjaVR8n0gwq7g402','5kQ8wR1Npe83gTwbc67g403'],['fZu28t2Rt7JF1YC2FA7g404','3cI5kFgIjggbeLo6VQ7g405'],['8x2aEZ3Vx9RN1YC3JE7g406','3cI8wR2Rt9RNeLo93Y7g407']];
 const ARAK=[[254900,174900],[304900,224900],[359900,279900]];
 const ft=n=>n.toLocaleString('hu-HU').replace(/\u00a0|\u202f/g,' ')+' Ft';
 function szamol(){
   const n=szoba.selectedIndex,m=jegy.selectedIndex;
-  osszeg.textContent='Várható teljes összeg '+(n>1?'kettőtöknek':'egy főre')+': '+ft(ARAK[n][m]);
+  osszeg.textContent='Fizetendő '+(n>1?'kettőtöknek':'egy főre')+': '+ft(ARAK[n][m]);
+  const ut=fiz.selectedIndex===1;kuld.textContent=ut?'Kérem a díjbekérőt':'Tovább a fizetéshez';
+  fizinfo.textContent=ut?'A díjbekérőt e-mailben küldöm. A helyed akkor biztos, amikor az utalás megérkezett.':'A fizetés a Stripe biztonságos oldalán történik. A számlát e-mailben kapod meg.';
 }
 f.addEventListener('change',szamol);szamol();
 const am=$('am'),af=$('af'),ae=$('ae');function asztal(){ae.textContent=ft(Math.max(0,Math.round((+am.value||0)*(+af.value||0))))}
 am.addEventListener('input',asztal);af.addEventListener('input',asztal);asztal();
-const hiba=$('hiba'),kuld=$('kuld');
+const hiba=$('hiba');
 const q=new URLSearchParams(location.search);
 const CRM='https://web-production-8363e.up.railway.app/api/evindito';
 const URLAP='https://docs.google.com/forms/d/e/1FAIpQLSdlj1RyfmyClFRzrkPu7rvxW5cmuX3Xrr4hl_Mxyx3BQMXcjg/formResponse';
 const SZOBAK=['Kétágyas szobában, szobatárssal: akadémista 174 900 Ft, külsős 254 900 Ft','Saját szobában, egyedül: akadémista 224 900 Ft, külsős 304 900 Ft','Párban, a párom pihen: akadémista 279 900 Ft, külsős 359 900 Ft'];
 f.addEventListener('submit',async e=>{
   e.preventDefault();
-  hiba.hidden=true;kuld.disabled=true;kuld.textContent='Küldöm…';
+  hiba.hidden=true;kuld.disabled=true;kuld.textContent='Egy pillanat…';
+  const utalas=fiz.selectedIndex===1;
   const siker=()=>{f.hidden=true;kesz.hidden=false;kesz.scrollIntoView({block:'center'})};
   if($('weboldal').value){siker();return}
   const utm=['source','medium','campaign','content'].map(k=>q.get('utm_'+k)?k+'='+q.get('utm_'+k):'').filter(Boolean).join(', ');
@@ -516,24 +528,37 @@ f.addEventListener('submit',async e=>{
   d.append('entry.360161311',nev.value.trim());
   d.append('entry.221026802',tel.value.trim());
   d.append('entry.1064354503',$('email').value.trim());
-  d.append('entry.1230675010','Az evindito.melosakademia.hu oldalról jelentkezett.'+(utm?' Forrás: '+utm:''));
+  d.append('entry.1230675010',(utalas?'ÁTUTALÁSSAL fizetne, díjbekérőt kér. ':'Bankkártyás fizetésre továbbment (a befizetést a Stripe mutatja). ')+'Az evindito.melosakademia.hu oldalról.'+(utm?' Forrás: '+utm:''));
   const erk=['szobatars','sajat','par'][szoba.selectedIndex];
   const crm=fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     nev:nev.value.trim(),email:$('email').value.trim(),telefon:tel.value.trim(),
     idopont:nap.selectedIndex===1?'jan':'feb',masikIsJo:mas.checked,akademista:jegy.selectedIndex===1,erkezes:erk,
-    hozzajarulas:true,weboldal:'',
+    hozzajarulas:true,weboldal:'',fizetes:utalas?'utalas':'kartya',
     utm:{source:q.get('utm_source')||undefined,medium:q.get('utm_medium')||undefined,campaign:q.get('utm_campaign')||undefined,content:q.get('utm_content')||undefined}
   })}).then(r=>{if(!r.ok)throw 0});
   const tabla=fetch(URLAP,{method:'POST',mode:'no-cors',body:d});
-  const [a,b]=await Promise.allSettled([crm,tabla]);
-  // A jelentkezés akkor sikeres, ha legalább az egyik helyre (CRM vagy táblázat) bement.
+  // Kártyás fizetésnél legfeljebb 4 másodpercet várunk a mentésre, utána mindenképp megy tovább a fizetőoldalra.
+  const var4=new Promise(r=>setTimeout(r,4000));
+  const [a,b]=await Promise.race([Promise.allSettled([crm,tabla]),var4.then(()=>[{status:'x'},{status:'x'}])]);
+  const eid='ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  const adat={content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'};
+  if(!utalas){
+    // Meta Pixel: itt csak a fizetés megkezdése megy; a konverzió (Purchase) a köszönő oldalon, sikeres fizetés után sül el.
+    if(window.fbq)fbq('track','InitiateCheckout',adat,{eventID:eid});
+    const cel=new URL('https://buy.stripe.com/'+FIZETO[szoba.selectedIndex][jegy.selectedIndex]);
+    cel.searchParams.set('prefilled_email',$('email').value.trim());
+    cel.searchParams.set('client_reference_id',nap.selectedIndex===1?'jan22-24':'feb05-07');
+    cel.searchParams.set('locale','hu');
+    try{localStorage.setItem('ev_rendeles',JSON.stringify({nap:nap.selectedIndex===1?'jan':'feb',csomag:erk,ar:adat.value}))}catch{}
+    location.href=cel;return;
+  }
+  // Átutalás: akkor sikeres, ha legalább az egyik helyre (CRM vagy táblázat) bement a kérés.
   if(a.status==='fulfilled'||b.status==='fulfilled'){
-    // Meta Pixel: a konverzió CSAK itt, elküldött jelentkezésnél sül el (és csak ha elfogadta a sütit).
-    if(window.fbq)fbq('track','Lead',{content_name:'Évindító 2027',content_category:erk,value:ARAK[szoba.selectedIndex][jegy.selectedIndex],currency:'HUF'},{eventID:'ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)});
+    if(window.fbq)fbq('track','Lead',adat,{eventID:eid});
     siker();return;
   }
   hiba.textContent='Nem sikerült elküldeni. Nézd meg az internetkapcsolatodat, és próbáld újra. Ha nem megy, írj az info@melosakademia.hu címre.';hiba.hidden=false;
-  kuld.disabled=false;kuld.textContent='Elküldöm az érdeklődésemet';
+  kuld.disabled=false;szamol();
 });
 // Süti-sáv: a Meta Pixel csak „Elfogadom” után töltődik be.
 const PIXEL='730737236530824',suti=$('suti');
